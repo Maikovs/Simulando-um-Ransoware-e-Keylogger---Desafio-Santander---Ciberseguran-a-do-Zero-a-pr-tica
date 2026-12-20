@@ -5,21 +5,21 @@ Projeto desenvolvido em Python com o objetivo de simular, em um ambiente control
 
 O projeto demonstra conceitos de criptografia de arquivos, geração de mensagens simuladas de resgate e recuperação dos arquivos por meio de descriptografia.
 
-## Objetivo
+# Objetivo
 
 Compreender o funcionamento básico de ataques do tipo ransomware, explorar conceitos de criptografia e recuperação de dados e reforçar a importância de medidas de proteção contra ameaças cibernéticas.
 
-### Código Ransomware simulado
+# Código Ransomware simulado
 
 from cryptography.fernet import Fernet
 from pathlib import Path
 
-# Diretório exclusivo para os arquivos de teste
+## Diretório exclusivo para os arquivos de teste
 DIRETORIO_TESTE = Path(__file__).parent / "test_files"
 ARQUIVO_CHAVE = Path(__file__).parent / "chave.key"
 
 
-# 1. Gerar uma chave de criptografia e salvar
+## 1. Gerar uma chave de criptografia e salvar
 def gerar_chave():
     chave = Fernet.generate_key()
 
@@ -29,13 +29,13 @@ def gerar_chave():
     print("[+] Chave gerada com sucesso!")
 
 
-# 2. Carregar a chave salva
+## 2. Carregar a chave salva
 def carregar_chave():
     with open(ARQUIVO_CHAVE, "rb") as chave_file:
         return chave_file.read()
 
 
-# 3. Criptografar um único arquivo de teste
+## 3. Criptografar um único arquivo de teste
 def criptografar_arquivo(arquivo, chave):
     f = Fernet(chave)
 
@@ -53,7 +53,7 @@ def criptografar_arquivo(arquivo, chave):
     print(f"[+] Arquivo de teste criptografado: {arquivo_saida.name}")
 
 
-# 4. Encontrar arquivos de teste
+## 4. Encontrar arquivos de teste
 def encontrar_arquivos(diretorio):
     lista = []
 
@@ -70,7 +70,7 @@ def encontrar_arquivos(diretorio):
     return lista
 
 
-# 5. Descriptografar um arquivo de teste
+## 5. Descriptografar um arquivo de teste
 def descriptografar_arquivo(arquivo, chave):
     f = Fernet(chave)
 
@@ -88,7 +88,7 @@ def descriptografar_arquivo(arquivo, chave):
     print(f"[+] Arquivo restaurado: {arquivo_saida.name}")
 
 
-# 6. Mensagem de simulação
+## 6. Mensagem de simulação
 def criar_mensagem_resgate():
     mensagem = DIRETORIO_TESTE / "LEIA-ME-SIMULACAO.txt"
 
@@ -102,7 +102,7 @@ def criar_mensagem_resgate():
     print("[+] Mensagem demonstrativa criada!")
 
 
-# 7. Execução principal
+## 7. Execução principal
 def main():
     DIRETORIO_TESTE.mkdir(exist_ok=True)
 
@@ -123,7 +123,7 @@ def main():
     print("\n[+] Simulação concluída com sucesso!")
 
 
-# 8. Recuperação dos arquivos
+## 8. Recuperação dos arquivos
 def recuperar_arquivos():
     chave = carregar_chave()
 
@@ -150,11 +150,11 @@ import tkinter as tk
 from datetime import datetime
 from pathlib import Path
 
-# 1. Definir o arquivo onde os registros serão salvos
+## 1. Definir o arquivo onde os registros serão salvos
 arquivo_log = Path("teclas_registradas.txt")
 
 
-# 2. Registrar o texto digitado
+## 2. Registrar o texto digitado
 def salvar_texto():
     texto = campo.get("1.0", "end-1c")
 
@@ -171,7 +171,7 @@ def salvar_texto():
     campo.delete("1.0", tk.END)
 
 
-# 3. Limpar os registros salvos
+## 3. Limpar os registros salvos
 def limpar_log():
     if arquivo_log.exists():
         arquivo_log.write_text("", encoding="utf-8")
@@ -179,14 +179,14 @@ def limpar_log():
     status.config(text="Registros apagados.")
 
 
-# 4. Criar a janela principal
+## 4. Criar a janela principal
 janela = tk.Tk()
 janela.title("Keylogger Simulator")
 janela.geometry("550x400")
 janela.configure(bg="#172033")
 
 
-# 5. Título da aplicação
+## 5. Título da aplicação
 titulo = tk.Label(
     janela,
     text="Keylogger Simulator",
@@ -197,7 +197,7 @@ titulo = tk.Label(
 titulo.pack(pady=20)
 
 
-# 6. Descrição da aplicação
+## 6. Descrição da aplicação
 descricao = tk.Label(
     janela,
     text="Digite um texto na caixa abaixo para testar o registro.",
@@ -207,7 +207,7 @@ descricao = tk.Label(
 descricao.pack(pady=5)
 
 
-# 7. Campo para digitação de texto
+## 7. Campo para digitação de texto
 campo = tk.Text(
     janela,
     width=55,
@@ -217,7 +217,7 @@ campo = tk.Text(
 campo.pack(pady=15)
 
 
-# 8. Botão para salvar o registro
+## 8. Botão para salvar o registro
 botao_salvar = tk.Button(
     janela,
     text="Salvar registro",
@@ -229,7 +229,7 @@ botao_salvar = tk.Button(
 botao_salvar.pack(pady=5)
 
 
-# 9. Botão para limpar os registros
+## 9. Botão para limpar os registros
 botao_limpar = tk.Button(
     janela,
     text="Limpar registros",
@@ -241,7 +241,7 @@ botao_limpar = tk.Button(
 botao_limpar.pack(pady=5)
 
 
-# 10. Mostrar mensagens na tela
+## 10. Mostrar mensagens na tela
 status = tk.Label(
     janela,
     text="Aguardando...",
@@ -251,11 +251,11 @@ status = tk.Label(
 status.pack(pady=10)
 
 
-# 11. Manter a aplicação aberta
+## 11. Manter a aplicação aberta
 janela.mainloop()
 
 
-## Considerações finais e conscientização 
+# Considerações finais e conscientização 
 
 O desenvolvimento deste projeto me permitiu entender melhor o funcionamento de algumas ameaças digitais e a importância das práticas de segurança da informação.
 
