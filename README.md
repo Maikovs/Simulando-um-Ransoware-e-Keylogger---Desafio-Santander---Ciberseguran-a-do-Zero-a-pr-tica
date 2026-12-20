@@ -95,8 +95,6 @@ def criar_mensagem_resgate():
     with open(mensagem, "w", encoding="utf-8") as file:
         file.write("SIMULACAO DE RANSOMWARE\n")
         file.write("Este é um projeto educacional.\n")
-        file.write("Arquivos fictícios foram utilizados no teste.\n")
-        file.write("Nenhum pagamento é solicitado.\n")
         file.write("Utilize a chave local para realizar a recuperação.\n")
 
     print("[+] Mensagem demonstrativa criada!")
