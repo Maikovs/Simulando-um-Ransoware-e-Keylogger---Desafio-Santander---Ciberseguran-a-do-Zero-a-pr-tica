@@ -1,5 +1,4 @@
-# Simulando-um-Ransoware-e-Keylogger---Desafio-Santander---Ciberseguran-a-do-Zero-a-pr-tica
-Simulando um Ransoware e Keylogger - Desafio Santander - Cibersegurança do Zero a prática
+# Simulando um Ransoware e Keylogger - Desafio Santander - Cibersegurança do Zero a prática
 
 Projeto desenvolvido em Python com o objetivo de simular, em um ambiente controlado e seguro, o funcionamento de um ransomware para fins educacionais e de estudo em cibersegurança.
 
